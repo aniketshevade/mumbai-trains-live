@@ -1,0 +1,28 @@
+name: railradar
+on:
+  push:
+    branches: [railradar-test]
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'boards or trains', required: true, default: 'trains'}
+      items: {description: 'comma-separated codes or numbers', required: true}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        env:
+          RAILRADAR_KEY: ${{ secrets.RAILRADAR_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 scripts/fetch_railradar.py out boards CSMT,MMCT,LTT,BDTS
+            python3 scripts/fetch_railradar.py out trains 12951,12137
+          else
+            python3 scripts/fetch_railradar.py out "${{ inputs.mode }}" "${{ inputs.items }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railradar
+          path: out/
+          retention-days: 7
