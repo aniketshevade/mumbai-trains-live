@@ -16,8 +16,7 @@ jobs:
           RAILRADAR_KEY: ${{ secrets.RAILRADAR_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            python3 scripts/fetch_railradar.py out boards CSMT,MMCT,LTT,BDTS
-            python3 scripts/fetch_railradar.py out trains 12951,12137
+            python3 scripts/fetch_railradar.py out trains 11093,22177,12051,22229,22119,12188,22221,12261,22953,20901,12009,59045,82901,12953,12267,22538,11099,20103,11059,12619,16339,19019,12935,12216,22923,19055,12909
           else
             python3 scripts/fetch_railradar.py out "${{ inputs.mode }}" "${{ inputs.items }}"
           fi
